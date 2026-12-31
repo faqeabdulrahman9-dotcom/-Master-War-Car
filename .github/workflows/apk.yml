@@ -14,7 +14,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - name: Prepare game (libraries stored inside the app)
         run: |
-          mkdir www && cp index.html www/
+                    mkdir www && f=index.html; [ -f "$f" ] || f=$(ls *.html | head -1); cp "$f" www/index.html
           B=https://cdnjs.cloudflare.com/ajax/libs
           curl -fL $B/three.js/r128/three.min.js -o www/three.min.js
           curl -fL $B/peerjs/1.5.4/peerjs.min.js -o www/peerjs.min.js
